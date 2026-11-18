@@ -1,0 +1,9 @@
+Candidate E - B.Tech Information Technology
+
+Projects
+- Full-stack web app with React frontend and Node.js/Express REST API, MySQL database, deployed on Azure App Service.
+- Automated deployment with GitHub Actions CI/CD pipelines.
+- Built a small LangChain demo that calls an LLM to generate product descriptions from a spreadsheet.
+
+Skills
+JavaScript, React, Node.js, Express, REST APIs, MySQL, SQL, Python (basic), Git, GitHub, Azure

@@ -1,0 +1,15 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+langchain-google-genai
+chromadb
+sentence-transformers
+pypdf
+python-dotenv
+streamlit
+pandas
+pytest
+pytest-cov
+reportlab

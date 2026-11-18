@@ -1,0 +1,11 @@
+Candidate B - M.Sc. Data Science
+
+Experience
+- Data analyst intern: wrote SQL queries and Python (Pandas) scripts to automate weekly sales reports.
+- Trained scikit-learn classifiers (logistic regression, random forest) for customer churn prediction; tuned hyperparameters with cross-validation.
+
+Projects
+- Sentiment analysis of product reviews using TF-IDF features and an SVM.
+
+Skills
+Python, Pandas, NumPy, scikit-learn, machine learning, SQL, Tableau, Git

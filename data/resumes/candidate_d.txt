@@ -1,0 +1,8 @@
+Candidate D - B.Tech Mechanical Engineering
+
+Experience
+- Design intern at an automotive supplier: created CAD models in SolidWorks and ran FEA stress simulations in ANSYS.
+- Wrote MATLAB scripts to post-process vibration test data.
+
+Skills
+SolidWorks, ANSYS, MATLAB, AutoCAD, technical drawing, Microsoft Excel

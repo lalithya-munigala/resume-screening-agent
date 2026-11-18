@@ -1,0 +1,11 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-text-splitters
+langchain-chroma
+langchain-google-genai
+chromadb
+pypdf
+python-dotenv
+pytest
+pytest-cov
+reportlab

@@ -1,0 +1,9 @@
+Candidate A - Final-year B.Tech, Computer Science
+
+Projects
+- Built a RAG chatbot over university documents using LangChain, OpenAI embeddings and a ChromaDB vector store; answers cite source pages.
+- Created a multi-agent research assistant with CrewAI where a planner agent delegates search and summarisation tasks to worker agents.
+- Deployed a FastAPI service on AWS EC2 that wraps the chatbot behind a REST API.
+
+Skills
+Python, LangChain, CrewAI, ChromaDB, FAISS, embeddings, FastAPI, REST APIs, SQL, PostgreSQL, Git, GitHub, AWS

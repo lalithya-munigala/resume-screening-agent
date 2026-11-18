@@ -1,0 +1,13 @@
+AI/ML Intern - Agentic AI
+
+We are hiring an intern to build autonomous AI agents for internal tools.
+
+Requirements:
+- Strong Python programming skills
+- Understanding of machine learning fundamentals and embeddings
+- Experience building LLM-based applications with LangChain or RAG pipelines
+- Working with vector databases such as ChromaDB, FAISS or Pinecone
+- Integrating REST APIs and automation tools
+- Basic knowledge of SQL, Git and GitHub
+- Exposure to cloud platforms such as AWS, GCP or Azure
+- Experience with multi-agent frameworks like CrewAI or AutoGen

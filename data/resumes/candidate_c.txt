@@ -1,0 +1,9 @@
+Candidate C - B.E. Computer Science
+
+Projects
+- Semantic search engine: generated sentence-transformer embeddings for 50k news articles and indexed them in FAISS for fast similarity search.
+- Fine-tuned a small open-source LLM with LoRA on Hugging Face to answer customer-support questions.
+- Integrated the Gemini API into a Streamlit app to summarise uploaded PDFs.
+
+Skills
+Python, PyTorch, Hugging Face Transformers, embeddings, FAISS, Gemini API, Streamlit, Git, GitHub, GCP basics
