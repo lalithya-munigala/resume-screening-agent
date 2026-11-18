@@ -30,7 +30,9 @@ def make_tools(screener: Screener):
         out = [f"{s.candidate}: score {s.score}/100, coverage {s.coverage_pct:.0f}%"]
         for m in s.matches:
             status = "COVERED" if m.covered else "MISSING"
-            out.append(f"- [{status} {m.similarity:.2f}] {m.requirement}\n  evidence: {m.evidence[:200]!r}")
+            kw = f", keywords: {', '.join(m.keywords)}" if m.keywords else ""
+            out.append(f"- [{status} | semantic {m.similarity:.2f}{kw}] {m.requirement}\n"
+                       f"  evidence: {m.evidence[:200]!r}")
         return "\n".join(out)
 
     @tool

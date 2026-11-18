@@ -55,7 +55,8 @@ if st.button("Screen candidates", type="primary"):
     for s in ranking:
         with st.expander(f"{s.candidate}: requirement breakdown"):
             for m in s.matches:
-                st.markdown(f"{'✅' if m.covered else '❌'} **{m.requirement}** ({m.similarity:.2f})  \n"
+                kw = f" · keywords: {', '.join(m.keywords)}" if m.keywords else ""
+                st.markdown(f"{'✅' if m.covered else '❌'} **{m.requirement}** (semantic {m.similarity:.2f}{kw})  \n"
                             f"<small>{m.evidence[:220]}</small>", unsafe_allow_html=True)
 
     if use_agent:

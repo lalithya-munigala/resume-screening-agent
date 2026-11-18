@@ -3,7 +3,7 @@ from langchain_core.messages import AIMessage
 
 from screener.agent import run_screening
 from screener.loaders import chunk_resumes, extract_requirements, load_resumes, read_text
-from screener.scoring import MATCH_THRESHOLD, RequirementMatch
+from screener.scoring import MATCH_THRESHOLD, RequirementMatch, find_keywords, key_terms
 from screener.screener import Screener
 from screener.tools import make_tools
 
@@ -57,8 +57,7 @@ def test_extract_requirements_falls_back_to_sentences():
 
 def test_ranking_puts_relevant_candidates_first(screener):
     ranking = [s.candidate for s in screener.rank()]
-    assert ranking[0] == "candidate_a"          # RAG + CrewAI + vector DB + AWS
-    assert ranking[-1] == "candidate_d"         # mechanical engineer, no relevant skills
+    assert ranking == ["candidate_a", "candidate_c", "candidate_e", "candidate_b", "candidate_d"]
 
 
 def test_scores_are_bounded_and_sorted(screener):
@@ -73,9 +72,32 @@ def test_every_requirement_has_evidence(screener):
     assert all(m.evidence for m in s.matches)
 
 
-def test_requirement_coverage_threshold():
-    assert RequirementMatch("r", MATCH_THRESHOLD, "e").covered
-    assert not RequirementMatch("r", MATCH_THRESHOLD - 0.01, "e").covered
+def test_requirement_coverage_rules():
+    assert RequirementMatch("r", MATCH_THRESHOLD, "e").covered                    # strong semantic match
+    assert not RequirementMatch("r", MATCH_THRESHOLD - 0.01, "e").covered         # weak, no keyword
+    assert RequirementMatch("r", 0.1, "e", keywords=["faiss"]).covered            # keyword evidence
+
+
+def test_key_terms_drop_generic_words_and_plurals():
+    assert key_terms("Working with vector databases such as ChromaDB, FAISS or Pinecone") == \
+        ["vector", "chromadb", "faiss", "pinecone"]
+    assert key_terms("Integrating REST APIs") == ["rest", "api"]
+
+
+def test_find_keywords_matches_plural_and_case():
+    assert find_keywords("Integrating REST APIs", "Integrated the Gemini API") == ["api"]
+    assert find_keywords("Experience with CrewAI", "built agents") == []
+
+
+def test_hybrid_coverage_matches_reality(screener):
+    covered = {s.candidate: len(s.covered) for s in screener.rank()}
+    assert covered == {"candidate_a": 8, "candidate_c": 7, "candidate_e": 5, "candidate_b": 3, "candidate_d": 0}
+
+
+def test_keyword_evidence_is_the_matching_resume_line(screener):
+    m = next(m for m in screener.score("candidate_c").matches if "vector databases" in m.requirement)
+    assert m.keywords == ["faiss"]
+    assert "FAISS" in m.evidence
 
 
 def test_vector_db_requirement_found_for_candidate_a(screener):

@@ -56,4 +56,4 @@ def sample_resumes():
 @pytest.fixture
 def screener(jd_text, sample_resumes, embeddings):
     from screener.screener import Screener
-    return Screener(jd_text, sample_resumes, embeddings, threshold=0.2)  # keyword embeddings give lower similarities
+    return Screener(jd_text, sample_resumes, embeddings)

@@ -25,11 +25,11 @@ class Screener:
         return sorted(self.resumes)
 
     def rank(self) -> list[CandidateScore]:
-        return rank_candidates(self.store, self.requirements, self.candidates, self.threshold)
+        return rank_candidates(self.store, self.requirements, self.resumes, self.threshold)
 
     def score(self, candidate: str) -> CandidateScore:
         self._check(candidate)
-        return score_candidate(self.store, self.requirements, candidate, self.threshold)
+        return score_candidate(self.store, self.requirements, candidate, self.resumes[candidate], self.threshold)
 
     def search(self, query: str, k: int = 4) -> list[tuple[str, float, str]]:
         """Semantic search across all resumes: [(candidate, similarity, text)]."""
